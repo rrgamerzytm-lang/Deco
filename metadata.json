@@ -1,0 +1,6 @@
+{
+  "name": "Decors — Discord Aura Market",
+  "description": "Discover rare decorations, exclusive collectibles and unique Discord cosmetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

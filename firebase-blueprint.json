@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile record isolated to the owning user or admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator marker document checked by Firestore rules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace cosmetic product synced from itemshop.gg or created manually by an admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["api", "manual"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "type": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "category": { "type": "string", "enum": ["avatar-decorations", "profile-effects", "nameplates", "bundles", "other"] },
+        "rarityName": { "type": "string", "maxLength": 40 },
+        "rarityColor": { "type": "string", "maxLength": 20 },
+        "rarityRank": { "type": "number" },
+        "priceAmount": { "type": "number" },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "priceCurrency": { "type": "string", "maxLength": 20 },
+        "overridePriceUsd": { "type": "number" },
+        "usdPrice": { "type": "number" },
+        "nitroPriceUsd": { "type": "number" },
+        "imageCard": { "type": "string", "maxLength": 500 },
+        "imageRender": { "type": "string", "maxLength": 500 },
+        "badge": { "type": "string", "maxLength": 60 },
+        "sectionTitle": { "type": "string", "maxLength": 120 },
+        "availableUntil": { "type": "string", "maxLength": 60 },
+        "untilLabel": { "type": "string", "maxLength": 60 },
+        "soldOut": { "type": "boolean" },
+        "upcoming": { "type": "boolean" },
+        "inCurrentShop": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "stock": { "type": "number" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "contents": { "type": "array" },
+        "position": { "type": "number" },
+        "firstSeenAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "source", "name", "type", "category", "soldOut", "upcoming", "inCurrentShop", "hidden", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with provider invoice metadata, strict payment status, and fulfillment stage.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["order_received", "payment_confirmed", "awaiting_fulfillment", "processing", "completed", "failed_refunded"]
+        },
+        "totalUsd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["USDT", "BTC", "ETH", "LTC", "SOL", "USDC"] },
+        "paymentNetwork": { "type": "string", "maxLength": 60 },
+        "cryptoAmount": { "type": "string", "maxLength": 60 },
+        "paymentAddress": { "type": "string", "maxLength": 160 },
+        "invoiceId": { "type": "string", "maxLength": 64 },
+        "provider": { "type": "string", "maxLength": 40 },
+        "providerPaymentId": { "type": "string", "maxLength": 128 },
+        "txReference": { "type": "string", "maxLength": 200 },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "confirming", "confirmed", "expired", "failed", "late_payment", "manual_review", "rejected", "refunded"]
+        },
+        "isTest": { "type": "boolean" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "transactionTimestamp": { "type": "string", "format": "date-time" },
+        "firstSeenAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "confirmedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "email",
+        "status",
+        "totalUsd",
+        "paymentMethod",
+        "paymentNetwork",
+        "cryptoAmount",
+        "paymentAddress",
+        "paymentStatus",
+        "isTest",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentInvoice": {
+      "title": "PaymentInvoice",
+      "description": "Server-verified cryptocurrency payment invoice with strict UTC timestamp verification fields (never stores private keys).",
+      "type": "object",
+      "properties": {
+        "invoiceId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "provider": { "type": "string", "maxLength": 40 },
+        "providerPaymentId": { "type": "string", "maxLength": 128 },
+        "currency": { "type": "string", "enum": ["USDT", "BTC", "ETH", "LTC", "SOL", "USDC"] },
+        "network": { "type": "string", "maxLength": 60 },
+        "expectedUsd": { "type": "number" },
+        "expectedAmount": { "type": "string", "maxLength": 60 },
+        "receivedAmount": { "type": "string", "maxLength": 60 },
+        "payAddress": { "type": "string", "maxLength": 160 },
+        "txId": { "type": "string", "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirming", "confirmed", "expired", "failed", "late_payment", "manual_review", "rejected"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "transactionTimestamp": { "type": "string", "format": "date-time" },
+        "firstSeenAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "confirmedAt": { "type": "string", "format": "date-time" },
+        "verificationReason": { "type": "string", "maxLength": 500 },
+        "reviewRequired": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "invoiceId",
+        "orderNumber",
+        "userId",
+        "customerEmail",
+        "provider",
+        "providerPaymentId",
+        "currency",
+        "network",
+        "expectedUsd",
+        "expectedAmount",
+        "payAddress",
+        "status",
+        "createdAt",
+        "expiresAt",
+        "reviewRequired",
+        "updatedAt"
+      ]
+    },
+    "PaymentAuditLog": {
+      "title": "PaymentAuditLog",
+      "description": "Immutable payment verification and webhook audit log.",
+      "type": "object",
+      "properties": {
+        "invoiceId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "orderNumber": { "type": "string", "maxLength": 32 },
+        "action": { "type": "string", "maxLength": 60 },
+        "actor": { "type": "string", "maxLength": 128 },
+        "statusAfter": { "type": "string", "maxLength": 40 },
+        "txId": { "type": "string", "maxLength": 200 },
+        "note": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceId", "orderNumber", "action", "actor", "note", "timestamp"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a customer order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 60 },
+        "image": { "type": "string", "maxLength": 500 },
+        "unitPriceUsd": { "type": "number" },
+        "quantity": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "productId", "name", "unitPriceUsd", "quantity", "createdAt"]
+    },
+    "FulfillmentRecord": {
+      "title": "FulfillmentRecord",
+      "description": "Audit log entry for order fulfillment progression.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": {
+          "type": "string",
+          "enum": ["order_received", "payment_confirmed", "awaiting_fulfillment", "processing", "completed", "failed_refunded"]
+        },
+        "note": { "type": "string", "maxLength": 500 },
+        "deliveryInfo": { "type": "string", "maxLength": 1000 },
+        "simulated": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "stage", "simulated", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review moderated by administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "rating": { "type": "number" },
+        "body": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "verifiedPurchase": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "rating", "body", "verifiedPurchase", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support inquiry with status and optional admin reply.",
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["general", "order", "payment", "delivery", "other"] },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 4, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved", "closed"] },
+        "adminReply": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketNumber", "userId", "name", "email", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ApiSyncLog": {
+      "title": "ApiSyncLog",
+      "description": "Audit log of itemshop.gg catalogue synchronization attempts.",
+      "type": "object",
+      "properties": {
+        "endpoint": { "type": "string", "maxLength": 200 },
+        "outcome": { "type": "string", "enum": ["updated", "not_modified", "rate_limited", "error"] },
+        "httpStatus": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "message": { "type": "string", "maxLength": 500 },
+        "durationMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["endpoint", "outcome", "durationMs", "createdAt"]
+    },
+    "SyncState": {
+      "title": "SyncState",
+      "description": "Latest itemshop.gg synchronization state summary.",
+      "type": "object",
+      "properties": {
+        "etag": { "type": "string", "maxLength": 200 },
+        "lastCheckedAt": { "type": "string", "format": "date-time" },
+        "lastSuccessAt": { "type": "string", "format": "date-time" },
+        "shopDate": { "type": "string", "maxLength": 40 },
+        "sourceUpdatedAt": { "type": "string", "format": "date-time" },
+        "itemCount": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "attributionUrl": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["attributionUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Administrator role markers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Cosmetics product catalogue."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/paymentInvoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/PaymentInvoice" },
+      "description": "Payment invoices with strict UTC blockchain timestamp verification."
+    },
+    "/paymentAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PaymentAuditLog" },
+      "description": "Append-only payment verification and webhook audit logs."
+    },
+    "/orderItems/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Individual items within an order."
+    },
+    "/fulfillmentRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/FulfillmentRecord" },
+      "description": "Fulfillment history records for orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews and moderation state."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/apiSyncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ApiSyncLog" },
+      "description": "Itemshop.gg API synchronization logs."
+    },
+    "/syncState/{stateId}": {
+      "schema": { "$ref": "#/entities/SyncState" },
+      "description": "Current shop sync metadata."
+    }
+  }
+}
